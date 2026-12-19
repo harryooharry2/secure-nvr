@@ -1,0 +1,50 @@
+[project]
+name = "secure-nvr"
+version = "2.1.0"
+description = "Secure NVR (TESLA + AES-256-GCM) local macOS implementation"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+    "aiohttp>=3.11",
+    "cryptography>=44",
+    "cbor2>=5.6",
+    "keyring>=25",
+    "psutil>=6",
+    "python-multipart>=0.0.18",
+    "pydantic>=2.9",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "pytest-asyncio>=0.24",
+    "httpx>=0.27",
+    "playwright>=1.49",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = [
+    "packages/protocol",
+    "apps/security",
+    "apps/nvr",
+    "apps/camera",
+    "apps/manager",
+    "apps/supervisor",
+]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+markers = [
+    "integration: multi-component tests with real TLS sockets",
+    "e2e: browser tests against the running system",
+    "acceptance: PRD AT-xx acceptance tests",
+    "slow: long running tests",
+    "soak: 60 s warm-up + 10-minute load run against the running system (AT-12, AT-18)",
+    "capture: YouTube tab capture; a person picks the tab in Chrome's share picker (AT-04, AT-20, AT-23)",
+    "v11: v1.1 demo E2E Tests 1-11 (drives the running demo-mode system; Test 11 restarts it)",
+    "v11perf: v1.1 Test 12 performance runs at 1/1, 2/2, 4/4 and 8/4",
+]

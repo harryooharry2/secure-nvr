@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+.pytest_cache/
+var/
+config/system.json
+node_modules/
+apps/web/ui/dist/
+test-results/
+*.log
+.DS_Store
+.env
+.env.*
+!.env.example
